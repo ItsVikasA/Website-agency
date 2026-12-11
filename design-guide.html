@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Guide — Build a Premium Dark Website</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0a;--surface:#111;--border:rgba(255,255,255,0.08);
+    --text:#fff;--muted:rgba(255,255,255,0.45);--accent:#60a5fa;
+    --green:#4ade80;--amber:#fbbf24;--red:#f87171;
+    --font:'Inter',system-ui,sans-serif;
+  }
+  html{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;scroll-behavior:smooth}
+  body{display:flex;min-height:100vh}
+
+  /* SIDEBAR */
+  .sidebar{
+    position:fixed;top:0;left:0;width:260px;height:100vh;
+    background:#050505;border-right:1px solid var(--border);
+    overflow-y:auto;padding:24px 0;z-index:100;
+    scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  }
+  .sidebar-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-logo h1{font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+  .sidebar-logo p{font-size:11px;color:var(--muted);margin-top:4px}
+  .sidebar-section{padding:8px 20px 4px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .sidebar a{
+    display:block;padding:7px 20px;font-size:12px;color:rgba(255,255,255,0.6);
+    text-decoration:none;border-left:2px solid transparent;transition:all 0.15s;
+  }
+  .sidebar a:hover,.sidebar a.active{color:var(--text);border-left-color:var(--accent);background:rgba(255,255,255,0.03)}
+
+  /* MAIN */
+  .main{margin-left:260px;flex:1;max-width:900px;padding:60px 48px 120px}
+
+  /* TYPOGRAPHY */
+  h1.page-title{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-0.03em;line-height:1;margin-bottom:12px}
+  h1.page-title span{color:var(--accent)}
+  .subtitle{font-size:16px;color:var(--muted);max-width:60ch;line-height:1.6;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+
+  h2.phase{
+    font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:72px 0 8px;
+  }
+  h2.phase:first-of-type{margin-top:0}
+  h3.section-title{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.02em;margin-bottom:20px}
+  h4{font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+  p{color:rgba(255,255,255,0.75);max-width:70ch;margin-bottom:14px;font-size:14px}
+  strong{color:var(--text);font-weight:700}
+  ul,ol{padding-left:20px;margin-bottom:14px}
+  li{color:rgba(255,255,255,0.75);font-size:14px;margin-bottom:6px}
+  li strong{color:var(--text)}
+
+  /* STEP BLOCK */
+  .step{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:4px;padding:28px 32px;margin:24px 0;
+    scroll-margin-top:40px;
+  }
+  .step-num{
+    display:inline-block;font-size:10px;letter-spacing:0.15em;
+    text-transform:uppercase;color:var(--accent);font-weight:700;
+    background:rgba(96,165,250,0.1);padding:3px 10px;border-radius:2px;
+    margin-bottom:12px;
+  }
+  .step h3{font-size:18px;font-weight:800;letter-spacing:-0.01em;margin-bottom:12px}
+
+  /* CODE */
+  pre{
+    background:#050505;border:1px solid var(--border);border-radius:4px;
+    padding:20px 24px;overflow-x:auto;margin:16px 0;
+    font-size:12px;line-height:1.7;
+  }
+  code{font-family:'Fira Code','Cascadia Code','Consolas',monospace;font-size:12px}
+  pre code{color:#e2e8f0}
+  .hl-comment{color:#64748b}
+  .hl-key{color:#60a5fa}
+  .hl-str{color:#4ade80}
+  .hl-sel{color:#fbbf24}
+  .hl-prop{color:#f472b6}
+  .hl-val{color:#a78bfa}
+  .hl-at{color:#fb923c}
+
+  /* INLINE CODE */
+  code:not(pre code){
+    background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:2px;
+    font-size:12px;color:#a78bfa;
+  }
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+  th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.75);vertical-align:top}
+  td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+
+  /* CALLOUT */
+  .callout{
+    border-left:3px solid var(--accent);background:rgba(96,165,250,0.06);
+    padding:16px 20px;border-radius:0 4px 4px 0;margin:16px 0;
+  }
+  .callout.green{border-left-color:var(--green);background:rgba(74,222,128,0.06)}
+  .callout.amber{border-left-color:var(--amber);background:rgba(251,191,36,0.06)}
+  .callout.red{border-left-color:var(--red);background:rgba(248,113,113,0.06)}
+  .callout p{margin:0;font-size:13px;max-width:none}
+  .callout strong{color:inherit}
+
+  /* COLOR SWATCH */
+  .swatches{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+  .swatch{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);padding:10px 14px;border-radius:4px;font-size:12px;min-width:200px}
+  .swatch-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,0.1)}
+  .swatch-info{}
+  .swatch-name{font-weight:700;color:var(--text);display:block}
+  .swatch-hex{color:var(--muted)}
+
+  /* TAG */
+  .tag{display:inline-block;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border);border-radius:2px;color:var(--muted);margin-right:6px;margin-bottom:6px}
+  .tag.blue{border-color:rgba(96,165,250,0.4);color:#60a5fa;background:rgba(96,165,250,0.08)}
+  .tag.green{border-color:rgba(74,222,128,0.4);color:#4ade80;background:rgba(74,222,128,0.08)}
+  .tag.amber{border-color:rgba(251,191,36,0.4);color:#fbbf24;background:rgba(251,191,36,0.08)}
+
+  /* GRID DEMO */
+  .demo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0}
+  .demo-col{height:32px;background:rgba(96,165,250,0.15);border:1px solid rgba(96,165,250,0.3);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent)}
+  .demo-col.span6{grid-column:span 6;background:rgba(96,165,250,0.25)}
+  .demo-col.span4{grid-column:span 4;background:rgba(74,222,128,0.2);border-color:rgba(74,222,128,0.4);color:#4ade80}
+  .demo-col.span3{grid-column:span 3;background:rgba(251,191,36,0.15);border-color:rgba(251,191,36,0.3);color:#fbbf24}
+
+  /* SECTION RHYTHM DEMO */
+  .rhythm-demo{margin:16px 0;border:1px solid var(--border);border-radius:4px;overflow:hidden;font-size:12px}
+  .rd-dark{background:#111;padding:14px 18px;color:rgba(255,255,255,0.7);border-bottom:1px solid var(--border)}
+  .rd-light{background:#f5f4f0;padding:14px 18px;color:rgba(0,0,0,0.6);border-bottom:1px solid rgba(0,0,0,0.08)}
+  .rd-dark:last-child,.rd-light:last-child{border-bottom:none}
+  .rd-label{font-weight:700;margin-right:8px}
+
+  /* PHASE HEADER */
+  .phase-header{
+    background:linear-gradient(135deg,rgba(96,165,250,0.08),rgba(96,165,250,0.02));
+    border:1px solid rgba(96,165,250,0.2);border-radius:4px;
+    padding:28px 32px;margin:72px 0 32px;
+  }
+  .phase-header .phase-num{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .phase-header h2{font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-0.02em;margin-bottom:8px}
+  .phase-header p{color:var(--muted);font-size:13px;margin:0;max-width:60ch}
+
+  /* CHECKLIST */
+  .checklist{list-style:none;padding:0;margin:16px 0}
+  .checklist li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;display:flex;gap:10px;align-items:flex-start}
+  .checklist li:last-child{border:none}
+  .checklist li::before{content:'□';color:var(--accent);font-size:14px;flex-shrink:0;margin-top:1px}
+
+  /* TIMELINE */
+  .timeline{margin:20px 0}
+  .tl-item{display:flex;gap:20px;padding-bottom:24px;position:relative}
+  .tl-item::before{content:'';position:absolute;left:15px;top:30px;bottom:0;width:1px;background:var(--border)}
+  .tl-item:last-child::before{display:none}
+  .tl-num{width:32px;height:32px;border-radius:50%;background:rgba(96,165,250,0.15);border:1px solid rgba(96,165,250,0.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
+  .tl-content{padding-top:6px}
+  .tl-title{font-weight:700;font-size:14px;margin-bottom:4px}
+  .tl-desc{font-size:13px;color:var(--muted)}
+
+  /* TOOL CARDS */
+  .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}
+  .tool-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:16px}
+  .tool-name{font-weight:700;font-size:13px;margin-bottom:4px}
+  .tool-desc{font-size:12px;color:var(--muted)}
+  .tool-url{font-size:11px;color:var(--accent);margin-top:6px;display:block}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .sidebar{display:none}
+    .main{margin-left:0;padding:32px 20px 80px}
+  }
+  @media(max-width:600px){pre{font-size:11px;padding:14px 16px}}
+</style>
+</head>
+<body>
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h1>Design Guide</h1>
+    <p>Build a premium dark website</p>
+  </div>
+  <div class="sidebar-section">Phase 1 — Thinking</div>
+  <a href="#p1s1">S1 · What makes these sites different</a>
+  <a href="#p1s2">S2 · Research &amp; swipe file</a>
+  <a href="#p1s3">S3 · Anatomy of the site</a>
+  <div class="sidebar-section">Phase 2 — Design System</div>
+  <a href="#p2s4">S4 · Colors</a>
+  <a href="#p2s5">S5 · Typography</a>
+  <a href="#p2s6">S6 · Spacing</a>
+  <a href="#p2s7">S7 · Grid</a>
+  <a href="#p2s8">S8 · Radius &amp; Shadows</a>
+  <div class="sidebar-section">Phase 3 — Components</div>
+  <a href="#p3s9">S9 · CSS Reset</a>
+  <a href="#p3s10">S10 · Header &amp; Nav</a>
+  <a href="#p3s11">S11 · Hero Section</a>
+  <a href="#p3s12">S12 · Dark/Light System</a>
+  <a href="#p3s13">S13 · Project Cards</a>
+  <a href="#p3s14">S14 · Founder Section</a>
+  <a href="#p3s15">S15 · Footer</a>
+  <a href="#p3s16">S16 · Buttons</a>
+  <div class="sidebar-section">Phase 4 — Animations</div>
+  <a href="#p4s17">S17 · Scroll Reveal</a>
+  <a href="#p4s18">S18 · Intro Splash</a>
+  <a href="#p4s19">S19 · Dark/Light JS</a>
+  <a href="#p4s20">S20 · Header on Scroll</a>
+  <a href="#p4s21">S21 · Hover States</a>
+  <div class="sidebar-section">Phase 5 — Responsive</div>
+  <a href="#p5s22">S22 · Mobile Strategy</a>
+  <a href="#p5s23">S23 · Fluid Type (clamp)</a>
+  <div class="sidebar-section">Phase 6 — SEO &amp; Meta</div>
+  <a href="#p6s24">S24 · Head Tags</a>
+  <a href="#p6s25">S25 · JSON-LD Schema</a>
+  <a href="#p6s26">S26 · sitemap &amp; robots</a>
+  <a href="#p6s27">S27 · llms.txt</a>
+  <div class="sidebar-section">Phase 7 — Performance</div>
+  <a href="#p7s28">S28 · Images (.webp + srcset)</a>
+  <a href="#p7s29">S29 · Fonts (local woff2)</a>
+  <div class="sidebar-section">Phase 8 — Accessibility</div>
+  <a href="#p8s30">S30 · Full Checklist</a>
+  <div class="sidebar-section">Phase 9 — Build &amp; Deploy</div>
+  <a href="#p9s31">S31 · File Structure</a>
+  <a href="#p9s32">S32 · Build Order (day by day)</a>
+  <a href="#p9s33">S33 · Deploy (GitHub Pages)</a>
+  <div class="sidebar-section">Phase 10 — Tools</div>
+  <a href="#p10s34">S34 · Every tool you need</a>
+</nav>
+<!-- MAIN CONTENT -->
+<main class="main">
+<h1 class="page-title">Build a <span>Premium Dark</span> Website</h1>
+<p class="subtitle">Every step, every phase, every line of code — from blank canvas to deployed site. This is the complete playbook used to build sites like TESERACT and Vikasaya.</p>
+
+<!-- ============================================================ PHASE 1 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 1</div>
+  <h2>Thinking — Before You Touch Any Tool</h2>
+  <p>Most people skip this phase and wonder why their site looks like a template. Don't skip it.</p>
+</div>
+
+<div class="step" id="p1s1">
+  <div class="step-num">Step 1</div>
+  <h3>What makes these sites different</h3>
+  <p>Sites like TESERACT look expensive because every decision was a decision. Not a default.</p>
+  <table>
+    <tr><th>What you see</th><th>What it actually is</th></tr>
+    <tr><td>"It looks expensive"</td><td>Restraint — fewer colors, fewer fonts, more whitespace</td></tr>
+    <tr><td>"It feels smooth"</td><td>Choreographed scroll animations tied to IntersectionObserver</td></tr>
+    <tr><td>"It feels premium"</td><td>Sharp corners, no gradients, tight letter-spacing on headlines</td></tr>
+    <tr><td>"It's easy to read"</td><td>Max 65ch per line, 1.5 line-height, high contrast text</td></tr>
+    <tr><td>"The logo feels strong"</td><td>Simple geometric SVG — works at 16px and 2000px</td></tr>
+    <tr><td>"The sections feel different"</td><td>Dark/light alternation every section — creates rhythm</td></tr>
+    <tr><td>"It loads fast"</td><td>No frameworks, local fonts, .webp images, one CSS + one JS file</td></tr>
+  </table>
+  <div class="callout amber">
+    <p><strong>The rule:</strong> Every padding value, every hover state, every animation delay was chosen on purpose. That attention is what separates a great site from a mediocre one.</p>
+  </div>
+</div>
+
+<div class="step" id="p1s2">
+  <div class="step-num">Step 2</div>
+  <h3>Research &amp; Build a Swipe File</h3>
+  <p>Spend 2–3 hours here before touching Figma or code. This is your design education.</p>
+  <h4>Where to look</h4>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-name">Awwwards</div><div class="tool-desc">Award-winning sites. Filter: dark, minimal</div><span class="tool-url">awwwards.com</span></div>
+    <div class="tool-card"><div class="tool-name">Siteinspire</div><div class="tool-desc">Clean curated gallery, filter by style</div><span class="tool-url">siteinspire.com</span></div>
+    <div class="tool-card"><div class="tool-name">Godly</div><div class="tool-desc">Modern dev and agency portfolios</div><span class="tool-url">godly.website</span></div>
+    <div class="tool-card"><div class="tool-name">Land-book</div><div class="tool-desc">Landing page patterns and layouts</div><span class="tool-url">land-book.com</span></div>
+    <div class="tool-card"><div class="tool-name">Layers</div><div class="tool-desc">Figma design community and inspiration</div><span class="tool-url">layers.to</span></div>
+    <div class="tool-card"><div class="tool-name">Dribbble</div><div class="tool-desc">Search "dark portfolio 2024"</div><span class="tool-url">dribbble.com</span></div>
+  </div>
+  <h4>For each site you like, answer these 10 questions:</h4>
+  <ol>
+    <li>How many fonts? <strong>(Good sites use 1. Max 2.)</strong></li>
+    <li>How many colors? <strong>(Good sites use 2. Max 3.)</strong></li>
+    <li>What is the first thing my eye goes to?</li>
+    <li>What is the grid? Count the columns.</li>
+    <li>How much padding around content?</li>
+    <li>What happens on hover?</li>
+    <li>What happens on scroll?</li>
+    <li>How does the header behave?</li>
+    <li>What does the footer look like?</li>
+    <li>What is the mobile experience?</li>
+  </ol>
+  <div class="callout green"><p><strong>Save 20–30 screenshots</strong> in a folder grouped by: hero sections, footers, project cards, typography, animations. You will reference this constantly.</p></div>
+</div>
+
+<div class="step" id="p1s3">
+  <div class="step-num">Step 3</div>
+  <h3>Anatomy of a Premium Dark Site</h3>
+  <p>Every site like this is built from the same structure. Learn this structure first.</p>
+  <div class="rhythm-demo">
+    <div class="rd-dark"><span class="rd-label">HEADER [FIXED]</span> Logo (left) · Nav links (right) · CTA button</div>
+    <div class="rd-dark"><span class="rd-label">HERO [DARK]</span> Giant name/tagline · Badge · Scroll indicator</div>
+    <div class="rd-light"><span class="rd-label">INTRO [LIGHT]</span> Bold statement · Short paragraph · Link</div>
+    <div class="rd-dark"><span class="rd-label">SERVICES [DARK]</span> 3–4 service cards with descriptions</div>
+    <div class="rd-light"><span class="rd-label">WORK [LIGHT]</span> 2–3 featured project cards</div>
+    <div class="rd-dark"><span class="rd-label">PHILOSOPHY [DARK]</span> One bold statement — full width</div>
+    <div class="rd-light"><span class="rd-label">FOUNDER [LIGHT]</span> Photo · Animated name · Bio · Social links</div>
+    <div class="rd-dark"><span class="rd-label">CTA [DARK]</span> Large headline · One button</div>
+    <div class="rd-dark"><span class="rd-label">FOOTER [DARK]</span> Logo · Nav · Social · Copyright</div>
+  </div>
+  <p>Each section answers one question the visitor is silently asking:</p>
+  <table>
+    <tr><th>Section</th><th>Question it answers</th></tr>
+    <tr><td>Hero</td><td>"Who is this?"</td></tr>
+    <tr><td>Intro</td><td>"What do they do?"</td></tr>
+    <tr><td>Services</td><td>"Can they do my thing?"</td></tr>
+    <tr><td>Work</td><td>"Have they done it before?"</td></tr>
+    <tr><td>Philosophy</td><td>"Do I trust them?"</td></tr>
+    <tr><td>Founder</td><td>"Who will I work with?"</td></tr>
+    <tr><td>CTA</td><td>"How do I start?"</td></tr>
+  </table>
+  <div class="callout red"><p><strong>Every section must have a job.</strong> If you can't answer what question it answers — cut it.</p></div>
+</div>
+<!-- ============================================================ PHASE 2 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 2</div>
+  <h2>Design System — Set This Up Before Any Page</h2>
+  <p>Your design system is your design language. Set all variables once and every component uses them consistently.</p>
+</div>
+
+<div class="step" id="p2s4">
+  <div class="step-num">Step 4</div>
+  <h3>Colors</h3>
+  <h4>The base palette</h4>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-dot" style="background:#000"></div><div class="swatch-info"><span class="swatch-name">Background</span><span class="swatch-hex">#000000 or #0a0a0a</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:#111"></div><div class="swatch-info"><span class="swatch-name">Surface</span><span class="swatch-hex">#111111 — cards, overlays</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:rgba(255,255,255,0.08);border:1px solid #333"></div><div class="swatch-info"><span class="swatch-name">Border</span><span class="swatch-hex">rgba(255,255,255,0.08)</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:#fff"></div><div class="swatch-info"><span class="swatch-name">Text</span><span class="swatch-hex">#ffffff</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:rgba(255,255,255,0.45)"></div><div class="swatch-info"><span class="swatch-name">Muted</span><span class="swatch-hex">rgba(255,255,255,0.45)</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:#f5f4f0"></div><div class="swatch-info"><span class="swatch-name">Light BG</span><span class="swatch-hex">#f5f4f0 — light sections</span></div></div>
+    <div class="swatch"><div class="swatch-dot" style="background:#0a0a0a;border:1px solid #333"></div><div class="swatch-info"><span class="swatch-name">Light Text</span><span class="swatch-hex">#0a0a0a — on light sections</span></div></div>
+  </div>
+  <h4>Picking your ONE accent color</h4>
+  <table>
+    <tr><th>Color</th><th>Hex</th><th>Feeling</th><th>Good for</th></tr>
+    <tr><td><span style="color:#60a5fa">■</span> Blue</td><td>#60a5fa</td><td>Trust, calm, tech</td><td>SaaS, developers, fintech</td></tr>
+    <tr><td><span style="color:#4ade80">■</span> Green</td><td>#4ade80</td><td>Growth, fresh</td><td>Dev tools, startups</td></tr>
+    <tr><td><span style="color:#fbbf24">■</span> Amber</td><td>#fbbf24</td><td>Energy, warm, creative</td><td>Creative studios, media</td></tr>
+    <tr><td><span style="color:#a78bfa">■</span> Purple</td><td>#a78bfa</td><td>Premium, creative</td><td>AI products, luxury</td></tr>
+    <tr><td><span style="color:#f87171">■</span> Red</td><td>#f87171</td><td>Bold, urgent</td><td>Fashion, entertainment</td></tr>
+    <tr><td><span style="color:#fff">■</span> White only</td><td>#ffffff</td><td>Ultra-minimal, luxury</td><td>Architecture, design studios</td></tr>
+  </table>
+  <h4>CSS Variables — put at top of styles.css</h4>
+<pre><code><span class="hl-sel">:root</span> {
+  <span class="hl-comment">/* Dark palette */</span>
+  <span class="hl-prop">--bg</span>:          <span class="hl-str">#000000</span>;
+  <span class="hl-prop">--surface</span>:     <span class="hl-str">#111111</span>;
+  <span class="hl-prop">--border</span>:      <span class="hl-str">rgba(255,255,255,0.08)</span>;
+  <span class="hl-prop">--text</span>:        <span class="hl-str">#ffffff</span>;
+  <span class="hl-prop">--muted</span>:       <span class="hl-str">rgba(255,255,255,0.45)</span>;
+  <span class="hl-prop">--accent</span>:      <span class="hl-str">#60a5fa</span>; <span class="hl-comment">/* your one accent color */</span>
+
+  <span class="hl-comment">/* Light palette (for light sections) */</span>
+  <span class="hl-prop">--light-bg</span>:    <span class="hl-str">#f5f4f0</span>;
+  <span class="hl-prop">--light-text</span>:  <span class="hl-str">#0a0a0a</span>;
+  <span class="hl-prop">--light-muted</span>: <span class="hl-str">rgba(0,0,0,0.45)</span>;
+  <span class="hl-prop">--light-border</span>:<span class="hl-str">rgba(0,0,0,0.08)</span>;
+}</code></pre>
+</div>
+
+<div class="step" id="p2s5">
+  <div class="step-num">Step 5</div>
+  <h3>Typography</h3>
+  <h4>Choose one font — variable weight, tight, geometric</h4>
+  <table>
+    <tr><th>Font</th><th>Where to get</th><th>Best for</th></tr>
+    <tr><td>Inter Tight</td><td>fonts.google.com</td><td>Most versatile — used by TESERACT</td></tr>
+    <tr><td>Space Grotesk</td><td>fonts.google.com</td><td>Slightly quirky, great for tech</td></tr>
+    <tr><td>Satoshi</td><td>fontshare.com</td><td>Modern, free, very clean</td></tr>
+    <tr><td>Cabinet Grotesk</td><td>fontshare.com</td><td>Heavy display, great headlines</td></tr>
+    <tr><td>DM Sans</td><td>fonts.google.com</td><td>Friendly, readable</td></tr>
+  </table>
+  <div class="callout"><p><strong>Always download the .woff2 file and load locally.</strong> Never use a CDN link in production — it's slower and tracks your users.</p></div>
+  <h4>Type Scale with clamp() — fluid, no media queries needed</h4>
+<pre><code><span class="hl-sel">:root</span> {
+  <span class="hl-comment">/* Sizes — fluid using clamp(min, preferred-vw, max) */</span>
+  <span class="hl-prop">--text-display</span>: <span class="hl-at">clamp</span>(<span class="hl-str">56px, 10vw, 160px</span>);  <span class="hl-comment">/* hero headline */</span>
+  <span class="hl-prop">--text-h1</span>:      <span class="hl-at">clamp</span>(<span class="hl-str">40px, 6vw, 80px</span>);    <span class="hl-comment">/* page titles */</span>
+  <span class="hl-prop">--text-h2</span>:      <span class="hl-at">clamp</span>(<span class="hl-str">28px, 4vw, 48px</span>);    <span class="hl-comment">/* section titles */</span>
+  <span class="hl-prop">--text-h3</span>:      <span class="hl-at">clamp</span>(<span class="hl-str">20px, 2.5vw, 32px</span>);  <span class="hl-comment">/* card titles */</span>
+  <span class="hl-prop">--text-body</span>:    <span class="hl-at">clamp</span>(<span class="hl-str">15px, 1.2vw, 18px</span>);  <span class="hl-comment">/* paragraphs */</span>
+  <span class="hl-prop">--text-small</span>:   <span class="hl-str">13px</span>;                       <span class="hl-comment">/* labels, tags */</span>
+  <span class="hl-prop">--text-micro</span>:   <span class="hl-str">11px</span>;                       <span class="hl-comment">/* captions */</span>
+
+  <span class="hl-comment">/* Weights */</span>
+  <span class="hl-prop">--black</span>:   <span class="hl-str">900</span>;   <span class="hl-prop">--bold</span>: <span class="hl-str">700</span>;
+  <span class="hl-prop">--medium</span>:  <span class="hl-str">500</span>;   <span class="hl-prop">--regular</span>: <span class="hl-str">400</span>;
+
+  <span class="hl-comment">/* Line heights */</span>
+  <span class="hl-prop">--leading-tight</span>:  <span class="hl-str">1.0</span>;   <span class="hl-comment">/* display — poster-like */</span>
+  <span class="hl-prop">--leading-snug</span>:   <span class="hl-str">1.2</span>;   <span class="hl-comment">/* h1, h2 */</span>
+  <span class="hl-prop">--leading-normal</span>: <span class="hl-str">1.5</span>;   <span class="hl-comment">/* body text */</span>
+
+  <span class="hl-comment">/* Letter spacing */</span>
+  <span class="hl-prop">--tracking-tight</span>:   <span class="hl-str">-0.03em</span>;  <span class="hl-comment">/* display headlines */</span>
+  <span class="hl-prop">--tracking-normal</span>:   <span class="hl-str">0em</span>;
+  <span class="hl-prop">--tracking-wide</span>:    <span class="hl-str">0.06em</span>;   <span class="hl-comment">/* subheadings */</span>
+  <span class="hl-prop">--tracking-wider</span>:   <span class="hl-str">0.10em</span>;   <span class="hl-comment">/* labels */</span>
+  <span class="hl-prop">--tracking-widest</span>:  <span class="hl-str">0.15em</span>;   <span class="hl-comment">/* nav, tags */</span>
+}</code></pre>
+  <h4>Typography rules</h4>
+  <table>
+    <tr><th>Element</th><th>Weight</th><th>Tracking</th><th>Line-height</th></tr>
+    <tr><td>Display headline</td><td>800–900</td><td>-0.02 to -0.04em</td><td>1.0–1.1</td></tr>
+    <tr><td>Body text</td><td>400</td><td>0</td><td>1.5–1.6</td></tr>
+    <tr><td>Labels / Tags</td><td>400–500, all-caps</td><td>0.1–0.15em</td><td>—</td></tr>
+    <tr><td>Nav links</td><td>400–500, small-caps</td><td>0.1em</td><td>—</td></tr>
+    <tr><td>Body max-width</td><td colspan="3">65ch — never wider for readability</td></tr>
+  </table>
+</div>
+
+<div class="step" id="p2s6">
+  <div class="step-num">Step 6</div>
+  <h3>Spacing Scale</h3>
+<pre><code><span class="hl-sel">:root</span> {
+  <span class="hl-prop">--sp-1</span>: <span class="hl-str">4px</span>;    <span class="hl-prop">--sp-2</span>: <span class="hl-str">8px</span>;    <span class="hl-prop">--sp-3</span>: <span class="hl-str">12px</span>;
+  <span class="hl-prop">--sp-4</span>: <span class="hl-str">16px</span>;   <span class="hl-prop">--sp-5</span>: <span class="hl-str">24px</span>;   <span class="hl-prop">--sp-6</span>: <span class="hl-str">32px</span>;
+  <span class="hl-prop">--sp-7</span>: <span class="hl-str">48px</span>;   <span class="hl-prop">--sp-8</span>: <span class="hl-str">64px</span>;   <span class="hl-prop">--sp-9</span>: <span class="hl-str">96px</span>;
+  <span class="hl-prop">--sp-10</span>:<span class="hl-str">128px</span>;  <span class="hl-prop">--sp-11</span>:<span class="hl-str">160px</span>;  <span class="hl-prop">--sp-12</span>:<span class="hl-str">200px</span>;
+}</code></pre>
+  <table>
+    <tr><th>What</th><th>Desktop</th><th>Tablet</th><th>Mobile</th></tr>
+    <tr><td>Section padding top/bottom</td><td>128–200px</td><td>96px</td><td>60px</td></tr>
+    <tr><td>Container side padding</td><td>40px</td><td>24px</td><td>16px</td></tr>
+    <tr><td>Gap between cards</td><td>24–32px</td><td>20px</td><td>16px</td></tr>
+    <tr><td>Container max-width</td><td colspan="3">1280px centered</td></tr>
+  </table>
+</div>
+
+<div class="step" id="p2s7">
+  <div class="step-num">Step 7</div>
+  <h3>Grid</h3>
+  <p>12-column grid. Most layouts use 6+6 (half), 4+4+4 (thirds), or 8+4 (content + sidebar).</p>
+  <div class="demo-grid">
+    <div class="demo-col">1</div><div class="demo-col">2</div><div class="demo-col">3</div><div class="demo-col">4</div>
+    <div class="demo-col">5</div><div class="demo-col">6</div><div class="demo-col">7</div><div class="demo-col">8</div>
+    <div class="demo-col">9</div><div class="demo-col">10</div><div class="demo-col">11</div><div class="demo-col">12</div>
+  </div>
+  <div class="demo-grid" style="margin-top:8px">
+    <div class="demo-col span6">span-6</div><div class="demo-col span6">span-6</div>
+  </div>
+  <div class="demo-grid" style="margin-top:8px">
+    <div class="demo-col span4">span-4</div><div class="demo-col span4">span-4</div><div class="demo-col span4">span-4</div>
+  </div>
+  <div class="demo-grid" style="margin-top:8px">
+    <div class="demo-col span3">span-3</div><div class="demo-col span3">span-3</div><div class="demo-col span3">span-3</div><div class="demo-col span3">span-3</div>
+  </div>
+<pre><code><span class="hl-sel">.container</span> {
+  <span class="hl-prop">width</span>: <span class="hl-str">100%</span>;
+  <span class="hl-prop">max-width</span>: <span class="hl-str">1280px</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-str">0 auto</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">0 40px</span>;
+}
+<span class="hl-sel">.grid</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">grid</span>;
+  <span class="hl-prop">grid-template-columns</span>: <span class="hl-str">repeat(12, 1fr)</span>;
+  <span class="hl-prop">gap</span>: <span class="hl-str">24px</span>;
+}
+<span class="hl-sel">.col-6</span>  { <span class="hl-prop">grid-column</span>: <span class="hl-str">span 6</span>; }
+<span class="hl-sel">.col-4</span>  { <span class="hl-prop">grid-column</span>: <span class="hl-str">span 4</span>; }
+<span class="hl-sel">.col-3</span>  { <span class="hl-prop">grid-column</span>: <span class="hl-str">span 3</span>; }
+<span class="hl-sel">@media (max-width: 900px)</span> {
+  <span class="hl-sel">.col-6, .col-4, .col-3</span> { <span class="hl-prop">grid-column</span>: <span class="hl-str">span 12</span>; }
+  <span class="hl-sel">.container</span> { <span class="hl-prop">padding</span>: <span class="hl-str">0 20px</span>; }
+}</code></pre>
+</div>
+
+<div class="step" id="p2s8">
+  <div class="step-num">Step 8</div>
+  <h3>Border Radius &amp; Shadows</h3>
+  <div class="callout red"><p><strong>Sharp = premium.</strong> Rounded corners look like Bootstrap. Keep radius at 0–4px for cards and buttons. Only use pill (999px) for small inline tags.</p></div>
+<pre><code><span class="hl-sel">:root</span> {
+  <span class="hl-prop">--radius-none</span>: <span class="hl-str">0px</span>;    <span class="hl-comment">/* cards, buttons — premium feel */</span>
+  <span class="hl-prop">--radius-sm</span>:   <span class="hl-str">2px</span>;    <span class="hl-comment">/* barely rounded */</span>
+  <span class="hl-prop">--radius-pill</span>: <span class="hl-str">999px</span>;  <span class="hl-comment">/* only for small inline tags */</span>
+}
+<span class="hl-comment">/* Shadows — use very sparingly on dark backgrounds */</span>
+<span class="hl-comment">/* Use border: 1px solid var(--border) INSTEAD of box-shadow */</span></code></pre>
+</div>
+<!-- PHASE 3 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 3</div>
+  <h2>Components — How to Build Each Piece</h2>
+  <p>Build in this order: Reset → Header → Hero → Sections → Cards → Footer → Buttons</p>
+</div>
+
+<div class="step" id="p3s9">
+  <div class="step-num">Step 9</div>
+  <h3>CSS Reset &amp; Base</h3>
+  <p>Always start every project with this. Without it, browsers add random margins and paddings.</p>
+<pre><code><span class="hl-sel">*, *::before, *::after</span> {
+  <span class="hl-prop">box-sizing</span>: <span class="hl-str">border-box</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-str">0</span>;  <span class="hl-prop">padding</span>: <span class="hl-str">0</span>;
+}
+<span class="hl-sel">html</span> {
+  <span class="hl-prop">font-family</span>: <span class="hl-str">'Inter Tight', system-ui, sans-serif</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">16px</span>;  <span class="hl-prop">line-height</span>: <span class="hl-str">1.5</span>;
+  <span class="hl-prop">color</span>: <span class="hl-val">var(--text)</span>;  <span class="hl-prop">background</span>: <span class="hl-val">var(--bg)</span>;
+  <span class="hl-prop">-webkit-font-smoothing</span>: <span class="hl-str">antialiased</span>;
+  <span class="hl-prop">scroll-behavior</span>: <span class="hl-str">smooth</span>;
+}
+<span class="hl-sel">body</span> { <span class="hl-prop">min-height</span>: <span class="hl-str">100vh</span>; <span class="hl-prop">overflow-x</span>: <span class="hl-str">hidden</span>; }
+<span class="hl-sel">img, video</span> { <span class="hl-prop">display</span>: <span class="hl-str">block</span>; <span class="hl-prop">max-width</span>: <span class="hl-str">100%</span>; }
+<span class="hl-sel">a</span> { <span class="hl-prop">color</span>: <span class="hl-str">inherit</span>; <span class="hl-prop">text-decoration</span>: <span class="hl-str">none</span>; }
+<span class="hl-sel">ul, ol</span> { <span class="hl-prop">list-style</span>: <span class="hl-str">none</span>; }
+<span class="hl-sel">button</span> { <span class="hl-prop">font</span>: <span class="hl-str">inherit</span>; <span class="hl-prop">cursor</span>: <span class="hl-str">pointer</span>; <span class="hl-prop">border</span>: <span class="hl-str">none</span>; <span class="hl-prop">background</span>: <span class="hl-str">none</span>; }
+
+<span class="hl-comment">/* Skip link — accessibility */</span>
+<span class="hl-sel">.skip-link</span> {
+  <span class="hl-prop">position</span>: <span class="hl-str">absolute</span>; <span class="hl-prop">top</span>: <span class="hl-str">-100%</span>; <span class="hl-prop">left</span>: <span class="hl-str">16px</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">8px 16px</span>; <span class="hl-prop">background</span>: <span class="hl-val">var(--accent)</span>; <span class="hl-prop">color</span>: <span class="hl-str">#000</span>;
+  <span class="hl-prop">z-index</span>: <span class="hl-str">9999</span>;
+}
+<span class="hl-sel">.skip-link:focus</span> { <span class="hl-prop">top</span>: <span class="hl-str">16px</span>; }</code></pre>
+</div>
+
+<div class="step" id="p3s10">
+  <div class="step-num">Step 10</div>
+  <h3>Header &amp; Navigation</h3>
+  <h4>HTML</h4>
+<pre><code><span class="hl-key">&lt;header</span> <span class="hl-at">class</span>=<span class="hl-str">"site-header"</span> <span class="hl-at">data-header</span><span class="hl-key">&gt;</span>
+  <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr container"</span><span class="hl-key">&gt;</span>
+    <span class="hl-key">&lt;a</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-brand"</span> <span class="hl-at">href</span>=<span class="hl-str">"/"</span> <span class="hl-at">aria-label</span>=<span class="hl-str">"Vikasaya home"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-brand__mark"</span><span class="hl-key">&gt;</span>
+        <span class="hl-key">&lt;svg</span> <span class="hl-at">viewBox</span>=<span class="hl-str">"0 0 100 100"</span> <span class="hl-at">fill</span>=<span class="hl-str">"currentColor"</span> <span class="hl-at">aria-hidden</span>=<span class="hl-str">"true"</span><span class="hl-key">&gt;</span>
+          <span class="hl-key">&lt;path</span> <span class="hl-at">d</span>=<span class="hl-str">"M50 0 L100 100 L0 100Z"</span><span class="hl-key">/&gt;</span>
+        <span class="hl-key">&lt;/svg&gt;</span>
+      <span class="hl-key">&lt;/span&gt;</span>
+      <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-brand__name"</span><span class="hl-key">&gt;</span>Vikasaya<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;/a&gt;</span>
+    <span class="hl-key">&lt;nav</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-nav"</span> <span class="hl-at">aria-label</span>=<span class="hl-str">"Main navigation"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;ul</span> <span class="hl-at">role</span>=<span class="hl-str">"list"</span><span class="hl-key">&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/who-we-are/"</span><span class="hl-key">&gt;</span>Who we are<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/work/"</span><span class="hl-key">&gt;</span>Work<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/contact/"</span><span class="hl-key">&gt;</span>Contact<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-key">&lt;/ul&gt;</span>
+    <span class="hl-key">&lt;/nav&gt;</span>
+    <span class="hl-key">&lt;a</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-cta"</span> <span class="hl-at">href</span>=<span class="hl-str">"/contact/"</span><span class="hl-key">&gt;</span>Start a project<span class="hl-key">&lt;/a&gt;</span>
+    <span class="hl-key">&lt;button</span> <span class="hl-at">class</span>=<span class="hl-str">"hdr-menu"</span> <span class="hl-at">aria-label</span>=<span class="hl-str">"Open menu"</span> <span class="hl-at">aria-expanded</span>=<span class="hl-str">"false"</span> <span class="hl-at">data-menu-toggle</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;</span>
+    <span class="hl-key">&lt;/button&gt;</span>
+  <span class="hl-key">&lt;/div&gt;</span>
+<span class="hl-key">&lt;/header&gt;</span></code></pre>
+  <h4>CSS</h4>
+<pre><code><span class="hl-sel">.site-header</span> {
+  <span class="hl-prop">position</span>: <span class="hl-str">fixed</span>; <span class="hl-prop">top</span>: <span class="hl-str">0</span>; <span class="hl-prop">left</span>: <span class="hl-str">0</span>; <span class="hl-prop">right</span>: <span class="hl-str">0</span>;
+  <span class="hl-prop">z-index</span>: <span class="hl-str">100</span>;
+  <span class="hl-prop">transition</span>: <span class="hl-str">background 0.3s, transform 0.3s</span>;
+}
+<span class="hl-sel">.site-header.is-scrolled</span> {
+  <span class="hl-prop">background</span>: <span class="hl-str">rgba(0,0,0,0.85)</span>;
+  <span class="hl-prop">backdrop-filter</span>: <span class="hl-str">blur(16px)</span>;
+  <span class="hl-prop">border-bottom</span>: <span class="hl-str">1px solid</span> <span class="hl-val">var(--border)</span>;
+}
+<span class="hl-sel">.site-header.is-hidden</span> { <span class="hl-prop">transform</span>: <span class="hl-str">translateY(-100%)</span>; }
+<span class="hl-sel">.hdr</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">align-items</span>: <span class="hl-str">center</span>;
+  <span class="hl-prop">justify-content</span>: <span class="hl-str">space-between</span>; <span class="hl-prop">height</span>: <span class="hl-str">72px</span>;
+}
+<span class="hl-sel">.hdr-brand</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">align-items</span>: <span class="hl-str">center</span>; <span class="hl-prop">gap</span>: <span class="hl-str">10px</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">13px</span>; <span class="hl-prop">font-weight</span>: <span class="hl-str">700</span>;
+  <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.1em</span>; <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>;
+}
+<span class="hl-sel">.hdr-brand__mark</span> { <span class="hl-prop">width</span>: <span class="hl-str">28px</span>; <span class="hl-prop">height</span>: <span class="hl-str">28px</span>; }
+<span class="hl-sel">.hdr-nav ul</span> { <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">gap</span>: <span class="hl-str">40px</span>; <span class="hl-prop">list-style</span>: <span class="hl-str">none</span>; }
+<span class="hl-sel">.hdr-nav a</span> {
+  <span class="hl-prop">font-size</span>: <span class="hl-str">12px</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.12em</span>;
+  <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>; <span class="hl-prop">color</span>: <span class="hl-val">var(--muted)</span>;
+  <span class="hl-prop">position</span>: <span class="hl-str">relative</span>; <span class="hl-prop">transition</span>: <span class="hl-str">color 0.2s</span>;
+}
+<span class="hl-sel">.hdr-nav a::after</span> {
+  <span class="hl-prop">content</span>: <span class="hl-str">''</span>; <span class="hl-prop">position</span>: <span class="hl-str">absolute</span>;
+  <span class="hl-prop">bottom</span>: <span class="hl-str">-2px</span>; <span class="hl-prop">left</span>: <span class="hl-str">0</span>; <span class="hl-prop">width</span>: <span class="hl-str">0</span>; <span class="hl-prop">height</span>: <span class="hl-str">1px</span>;
+  <span class="hl-prop">background</span>: <span class="hl-str">currentColor</span>;
+  <span class="hl-prop">transition</span>: <span class="hl-str">width 0.3s ease</span>;
+}
+<span class="hl-sel">.hdr-nav a:hover</span> { <span class="hl-prop">color</span>: <span class="hl-val">var(--text)</span>; }
+<span class="hl-sel">.hdr-nav a:hover::after</span> { <span class="hl-prop">width</span>: <span class="hl-str">100%</span>; }
+<span class="hl-sel">.hdr-cta</span> {
+  <span class="hl-prop">padding</span>: <span class="hl-str">9px 20px</span>; <span class="hl-prop">border</span>: <span class="hl-str">1px solid rgba(255,255,255,0.3)</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">12px</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.08em</span>;
+  <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>; <span class="hl-prop">transition</span>: <span class="hl-str">border-color 0.2s</span>;
+}
+<span class="hl-sel">.hdr-cta:hover</span> { <span class="hl-prop">border-color</span>: <span class="hl-val">var(--text)</span>; }
+<span class="hl-sel">@media (max-width: 899px)</span> {
+  <span class="hl-sel">.hdr-nav, .hdr-cta</span> { <span class="hl-prop">display</span>: <span class="hl-str">none</span>; }
+}
+<span class="hl-sel">@media (min-width: 900px)</span> {
+  <span class="hl-sel">.hdr-menu</span> { <span class="hl-prop">display</span>: <span class="hl-str">none</span>; }
+}</code></pre>
+  <h4>JavaScript</h4>
+<pre><code><span class="hl-key">const</span> header = document.<span class="hl-at">querySelector</span>(<span class="hl-str">'[data-header]'</span>);
+<span class="hl-key">let</span> lastY = <span class="hl-str">0</span>;
+window.<span class="hl-at">addEventListener</span>(<span class="hl-str">'scroll'</span>, () => {
+  <span class="hl-key">const</span> y = window.scrollY;
+  header.classList.<span class="hl-at">toggle</span>(<span class="hl-str">'is-scrolled'</span>, y > <span class="hl-str">60</span>);
+  header.classList.<span class="hl-at">toggle</span>(<span class="hl-str">'is-hidden'</span>, y > lastY + <span class="hl-str">5</span> && y > <span class="hl-str">300</span>);
+  lastY = y;
+}, { <span class="hl-at">passive</span>: <span class="hl-str">true</span> });</code></pre>
+</div>
+
+<div class="step" id="p3s11">
+  <div class="step-num">Step 11</div>
+  <h3>Hero Section</h3>
+  <h4>HTML</h4>
+<pre><code><span class="hl-key">&lt;section</span> <span class="hl-at">class</span>=<span class="hl-str">"hero"</span> <span class="hl-at">data-chapter</span>=<span class="hl-str">"dark"</span><span class="hl-key">&gt;</span>
+  <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"hero__inner container"</span><span class="hl-key">&gt;</span>
+    <span class="hl-key">&lt;h1</span> <span class="hl-at">class</span>=<span class="hl-str">"hero__title"</span> <span class="hl-at">data-reveal</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;span&gt;</span>Built<span class="hl-key">&lt;/span&gt;</span>
+      <span class="hl-key">&lt;span&gt;</span>to work.<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;/h1&gt;</span>
+    <span class="hl-key">&lt;p</span> <span class="hl-at">class</span>=<span class="hl-str">"hero__badge"</span> <span class="hl-at">data-reveal</span> <span class="hl-at">style</span>=<span class="hl-str">"--d:200ms"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;i</span> <span class="hl-at">class</span>=<span class="hl-str">"hero__dot"</span> <span class="hl-at">aria-hidden</span>=<span class="hl-str">"true"</span><span class="hl-key">&gt;&lt;/i&gt;</span>
+      Built to work. Designed to last.
+    <span class="hl-key">&lt;/p&gt;</span>
+  <span class="hl-key">&lt;/div&gt;</span>
+<span class="hl-key">&lt;/section&gt;</span></code></pre>
+  <h4>CSS</h4>
+<pre><code><span class="hl-sel">.hero</span> {
+  <span class="hl-prop">min-height</span>: <span class="hl-str">100vh</span>; <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">align-items</span>: <span class="hl-str">center</span>;
+  <span class="hl-prop">background</span>: <span class="hl-val">var(--bg)</span>; <span class="hl-prop">padding</span>: <span class="hl-str">120px 0 80px</span>;
+}
+<span class="hl-sel">.hero__title</span> {
+  <span class="hl-prop">font-size</span>: <span class="hl-val">var(--text-display)</span>;
+  <span class="hl-prop">font-weight</span>: <span class="hl-str">900</span>;
+  <span class="hl-prop">line-height</span>: <span class="hl-str">1.0</span>;
+  <span class="hl-prop">letter-spacing</span>: <span class="hl-str">-0.03em</span>;
+  <span class="hl-prop">max-width</span>: <span class="hl-str">12ch</span>;
+}
+<span class="hl-sel">.hero__title span</span> { <span class="hl-prop">display</span>: <span class="hl-str">block</span>; }
+<span class="hl-sel">.hero__badge</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">inline-flex</span>; <span class="hl-prop">align-items</span>: <span class="hl-str">center</span>; <span class="hl-prop">gap</span>: <span class="hl-str">8px</span>;
+  <span class="hl-prop">margin-top</span>: <span class="hl-str">32px</span>; <span class="hl-prop">padding</span>: <span class="hl-str">8px 16px</span>;
+  <span class="hl-prop">border</span>: <span class="hl-str">1px solid</span> <span class="hl-val">var(--border)</span>;
+  <span class="hl-prop">background</span>: <span class="hl-str">rgba(255,255,255,0.03)</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">13px</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.08em</span>;
+  <span class="hl-prop">color</span>: <span class="hl-val">var(--muted)</span>;
+}
+<span class="hl-sel">.hero__dot</span> {
+  <span class="hl-prop">width</span>: <span class="hl-str">6px</span>; <span class="hl-prop">height</span>: <span class="hl-str">6px</span>;
+  <span class="hl-prop">border-radius</span>: <span class="hl-str">50%</span>;
+  <span class="hl-prop">background</span>: <span class="hl-val">var(--accent)</span>;
+  <span class="hl-prop">flex-shrink</span>: <span class="hl-str">0</span>;
+}</code></pre>
+</div>
+
+<div class="step" id="p3s12">
+  <div class="step-num">Step 12</div>
+  <h3>Dark / Light Section System</h3>
+  <p>This is the most important design technique in these sites. Add <code>data-chapter</code> to every section and alternate dark/light.</p>
+<pre><code><span class="hl-comment">&lt;!-- Dark section --&gt;</span>
+<span class="hl-key">&lt;section</span> <span class="hl-at">data-chapter</span>=<span class="hl-str">"dark"</span><span class="hl-key">&gt;</span> ... <span class="hl-key">&lt;/section&gt;</span>
+<span class="hl-comment">&lt;!-- Light section --&gt;</span>
+<span class="hl-key">&lt;section</span> <span class="hl-at">data-chapter</span>=<span class="hl-str">"light"</span><span class="hl-key">&gt;</span> ... <span class="hl-key">&lt;/section&gt;</span></code></pre>
+<pre><code><span class="hl-sel">[data-chapter="dark"]</span> {
+  <span class="hl-prop">background</span>: <span class="hl-val">var(--bg)</span>;
+  <span class="hl-prop">color</span>: <span class="hl-val">var(--text)</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">128px 0</span>;
+}
+<span class="hl-sel">[data-chapter="light"]</span> {
+  <span class="hl-prop">background</span>: <span class="hl-val">var(--light-bg)</span>;
+  <span class="hl-prop">color</span>: <span class="hl-val">var(--light-text)</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">128px 0</span>;
+}
+<span class="hl-comment">/* Header adapts to current section tone */</span>
+<span class="hl-sel">[data-tone="light"] .site-header</span> { <span class="hl-prop">color</span>: <span class="hl-val">var(--light-text)</span>; }
+<span class="hl-sel">[data-tone="light"] .hdr-brand,</span>
+<span class="hl-sel">[data-tone="light"] .hdr-nav a</span> { <span class="hl-prop">color</span>: <span class="hl-val">var(--light-text)</span>; }</code></pre>
+</div>
+
+<div class="step" id="p3s13">
+  <div class="step-num">Step 13</div>
+  <h3>Project Cards</h3>
+<pre><code><span class="hl-key">&lt;article</span> <span class="hl-at">class</span>=<span class="hl-str">"card"</span><span class="hl-key">&gt;</span>
+  <span class="hl-key">&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/projects/my-project/"</span><span class="hl-key">&gt;</span>
+    <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"card__media"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;img</span> <span class="hl-at">src</span>=<span class="hl-str">"screenshot-640.webp"</span>
+        <span class="hl-at">srcset</span>=<span class="hl-str">"screenshot-320.webp 320w, screenshot-640.webp 640w"</span>
+        <span class="hl-at">sizes</span>=<span class="hl-str">"(max-width:600px) 100vw, 50vw"</span>
+        <span class="hl-at">alt</span>=<span class="hl-str">"Project screenshot"</span> <span class="hl-at">loading</span>=<span class="hl-str">"lazy"</span>
+        <span class="hl-at">width</span>=<span class="hl-str">"640"</span> <span class="hl-at">height</span>=<span class="hl-str">"360"</span><span class="hl-key">&gt;</span>
+    <span class="hl-key">&lt;/div&gt;</span>
+    <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"card__info"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"card__tag"</span><span class="hl-key">&gt;</span>Web App · 2026<span class="hl-key">&lt;/span&gt;</span>
+      <span class="hl-key">&lt;h3</span> <span class="hl-at">class</span>=<span class="hl-str">"card__title"</span><span class="hl-key">&gt;</span>Project Name<span class="hl-key">&lt;/h3&gt;</span>
+      <span class="hl-key">&lt;p</span> <span class="hl-at">class</span>=<span class="hl-str">"card__desc"</span><span class="hl-key">&gt;</span>One line description.<span class="hl-key">&lt;/p&gt;</span>
+    <span class="hl-key">&lt;/div&gt;</span>
+  <span class="hl-key">&lt;/a&gt;</span>
+<span class="hl-key">&lt;/article&gt;</span></code></pre>
+<pre><code><span class="hl-sel">.card</span> { <span class="hl-prop">overflow</span>: <span class="hl-str">hidden</span>; <span class="hl-prop">border</span>: <span class="hl-str">1px solid</span> <span class="hl-val">var(--border)</span>; <span class="hl-prop">transition</span>: <span class="hl-str">border-color 0.3s</span>; }
+<span class="hl-sel">.card:hover</span> { <span class="hl-prop">border-color</span>: <span class="hl-str">rgba(255,255,255,0.2)</span>; }
+<span class="hl-sel">.card__media</span> { <span class="hl-prop">overflow</span>: <span class="hl-str">hidden</span>; <span class="hl-prop">aspect-ratio</span>: <span class="hl-str">16/9</span>; }
+<span class="hl-sel">.card__media img</span> {
+  <span class="hl-prop">width</span>: <span class="hl-str">100%</span>; <span class="hl-prop">height</span>: <span class="hl-str">100%</span>; <span class="hl-prop">object-fit</span>: <span class="hl-str">cover</span>;
+  <span class="hl-prop">transition</span>: <span class="hl-str">transform 0.6s ease</span>;
+}
+<span class="hl-sel">.card:hover .card__media img</span> { <span class="hl-prop">transform</span>: <span class="hl-str">scale(1.04)</span>; }
+<span class="hl-sel">.card__info</span> { <span class="hl-prop">padding</span>: <span class="hl-str">20px 24px 24px</span>; }
+<span class="hl-sel">.card__tag</span> { <span class="hl-prop">font-size</span>: <span class="hl-str">11px</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.12em</span>; <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>; <span class="hl-prop">color</span>: <span class="hl-val">var(--muted)</span>; }
+<span class="hl-sel">.card__title</span> { <span class="hl-prop">font-size</span>: <span class="hl-str">20px</span>; <span class="hl-prop">font-weight</span>: <span class="hl-str">700</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">-0.01em</span>; <span class="hl-prop">margin-top</span>: <span class="hl-str">8px</span>; }
+<span class="hl-sel">.card__desc</span> { <span class="hl-prop">font-size</span>: <span class="hl-str">13px</span>; <span class="hl-prop">color</span>: <span class="hl-val">var(--muted)</span>; <span class="hl-prop">margin-top</span>: <span class="hl-str">6px</span>; }</code></pre>
+</div>
+
+<div class="step" id="p3s14">
+  <div class="step-num">Step 14</div>
+  <h3>Founder Section — Letter-by-Letter Name</h3>
+  <p>The key technique: each letter of the name is a separate <code>&lt;span&gt;</code> with a CSS delay variable <code>--i</code>. This allows staggered animation.</p>
+<pre><code><span class="hl-key">&lt;h2</span> <span class="hl-at">class</span>=<span class="hl-str">"founder__name"</span><span class="hl-key">&gt;</span>
+  <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"sr-only"</span><span class="hl-key">&gt;</span>Vikas<span class="hl-key">&lt;/span&gt;</span>  <span class="hl-comment">&lt;!-- for screen readers --&gt;</span>
+  <span class="hl-key">&lt;span</span> <span class="hl-at">aria-hidden</span>=<span class="hl-str">"true"</span><span class="hl-key">&gt;</span>  <span class="hl-comment">&lt;!-- visual only --&gt;</span>
+    <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"fl"</span> <span class="hl-at">style</span>=<span class="hl-str">"--i:0"</span><span class="hl-key">&gt;</span>V<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"fl"</span> <span class="hl-at">style</span>=<span class="hl-str">"--i:1"</span><span class="hl-key">&gt;</span>i<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"fl"</span> <span class="hl-at">style</span>=<span class="hl-str">"--i:2"</span><span class="hl-key">&gt;</span>k<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"fl"</span> <span class="hl-at">style</span>=<span class="hl-str">"--i:3"</span><span class="hl-key">&gt;</span>a<span class="hl-key">&lt;/span&gt;</span>
+    <span class="hl-key">&lt;span</span> <span class="hl-at">class</span>=<span class="hl-str">"fl"</span> <span class="hl-at">style</span>=<span class="hl-str">"--i:4"</span><span class="hl-key">&gt;</span>s<span class="hl-key">&lt;/span&gt;</span>
+  <span class="hl-key">&lt;/span&gt;</span>
+<span class="hl-key">&lt;/h2&gt;</span></code></pre>
+<pre><code><span class="hl-sel">.fl</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">inline-block</span>;
+  <span class="hl-prop">opacity</span>: <span class="hl-str">0</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-str">translateY(20px)</span>;
+  <span class="hl-prop">transition</span>:
+    <span class="hl-str">opacity 0.5s ease calc(var(--i) * 60ms),</span>
+    <span class="hl-str">transform 0.5s ease calc(var(--i) * 60ms)</span>;
+}
+<span class="hl-sel">.founder__frame.is-visible .fl</span> {
+  <span class="hl-prop">opacity</span>: <span class="hl-str">1</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-str">none</span>;
+}</code></pre>
+  <div class="callout green"><p><strong>The trick:</strong> <code>calc(var(--i) * 60ms)</code> multiplies the letter index by 60ms. Letter 0 animates at 0ms, letter 1 at 60ms, letter 2 at 120ms — creating the stagger automatically.</p></div>
+</div>
+
+<div class="step" id="p3s15">
+  <div class="step-num">Step 15</div>
+  <h3>Footer</h3>
+<pre><code><span class="hl-key">&lt;footer</span> <span class="hl-at">data-chapter</span>=<span class="hl-str">"dark"</span><span class="hl-key">&gt;</span>
+  <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"ft container"</span><span class="hl-key">&gt;</span>
+    <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"ft-main"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;a</span> <span class="hl-at">class</span>=<span class="hl-str">"ft-brand"</span> <span class="hl-at">href</span>=<span class="hl-str">"/"</span><span class="hl-key">&gt;</span>Vikasaya<span class="hl-key">&lt;/a&gt;</span>
+      <span class="hl-key">&lt;nav&gt;&lt;ul&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/work/"</span><span class="hl-key">&gt;</span>Work<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/contact/"</span><span class="hl-key">&gt;</span>Contact<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-key">&lt;/ul&gt;&lt;/nav&gt;</span>
+    <span class="hl-key">&lt;/div&gt;</span>
+    <span class="hl-key">&lt;div</span> <span class="hl-at">class</span>=<span class="hl-str">"ft-bottom"</span><span class="hl-key">&gt;</span>
+      <span class="hl-key">&lt;p&gt;</span>© 2026 Vikasaya. All rights reserved.<span class="hl-key">&lt;/p&gt;</span>
+      <span class="hl-key">&lt;ul&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/privacy/"</span><span class="hl-key">&gt;</span>Privacy<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-key">&lt;li&gt;&lt;a</span> <span class="hl-at">href</span>=<span class="hl-str">"/terms/"</span><span class="hl-key">&gt;</span>Terms<span class="hl-key">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-key">&lt;/ul&gt;</span>
+    <span class="hl-key">&lt;/div&gt;</span>
+  <span class="hl-key">&lt;/div&gt;</span>
+<span class="hl-key">&lt;/footer&gt;</span></code></pre>
+<pre><code><span class="hl-sel">footer</span> { <span class="hl-prop">border-top</span>: <span class="hl-str">1px solid</span> <span class="hl-val">var(--border)</span>; }
+<span class="hl-sel">.ft-main</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">justify-content</span>: <span class="hl-str">space-between</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">64px 0 48px</span>; <span class="hl-prop">flex-wrap</span>: <span class="hl-str">wrap</span>; <span class="hl-prop">gap</span>: <span class="hl-str">40px</span>;
+}
+<span class="hl-sel">.ft-brand</span> {
+  <span class="hl-prop">font-size</span>: <span class="hl-str">14px</span>; <span class="hl-prop">font-weight</span>: <span class="hl-str">700</span>;
+  <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.1em</span>; <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>;
+}
+<span class="hl-sel">.ft-bottom</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">flex</span>; <span class="hl-prop">justify-content</span>: <span class="hl-str">space-between</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">20px 0</span>; <span class="hl-prop">border-top</span>: <span class="hl-str">1px solid</span> <span class="hl-val">var(--border)</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">12px</span>; <span class="hl-prop">color</span>: <span class="hl-val">var(--muted)</span>;
+}</code></pre>
+</div>
+
+<div class="step" id="p3s16">
+  <div class="step-num">Step 16</div>
+  <h3>Buttons</h3>
+  <div class="callout red"><p><strong>Never:</strong> gradient buttons, drop shadows on buttons, border-radius &gt; 4px, multiple competing button styles.</p></div>
+<pre><code><span class="hl-comment">/* Outlined button — most common */</span>
+<span class="hl-sel">.btn-outline</span> {
+  <span class="hl-prop">display</span>: <span class="hl-str">inline-flex</span>; <span class="hl-prop">align-items</span>: <span class="hl-str">center</span>; <span class="hl-prop">gap</span>: <span class="hl-str">8px</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-str">12px 28px</span>;
+  <span class="hl-prop">border</span>: <span class="hl-str">1px solid currentColor</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-str">13px</span>; <span class="hl-prop">letter-spacing</span>: <span class="hl-str">0.08em</span>;
+  <span class="hl-prop">text-transform</span>: <span class="hl-str">uppercase</span>;
+  <span class="hl-prop">position</span>: <span class="hl-str">relative</span>; <span class="hl-prop">overflow</span>: <span class="hl-str">hidden</span>;
+  <span class="hl-prop">transition</span>: <span class="hl-str">color 0.3s</span>;
+}
+<span class="hl-sel">.btn-outline::before</span> {
+  <span class="hl-prop">content</span>: <span class="hl-str">''</span>; <span class="hl-prop">position</span>: <span class="hl-str">absolute</span>;
+  <span class="hl-prop">inset</span>: <span class="hl-str">0</span>; <span class="hl-prop">background</span>: <span class="hl-str">currentColor</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-str">translateX(-101%)</span>;
+  <span class="hl-prop">transition</span>: <span class="hl-str">transform 0.3s ease</span>;
+}
+<span class="hl-sel">.btn-outline:hover::before</span> { <span class="hl-prop">transform</span>: <span class="hl-str">none</span>; }
+<span class="hl-sel">.btn-outline:hover</span> { <span class="hl-prop">color</span>: <span class="hl-str">var(--bg)</span>; }
+<span class="hl-sel">.btn-outline span</span> { <span class="hl-prop">position</span>: <span class="hl-str">relative</span>; <span class="hl-prop">z-index</span>: <span class="hl-str">1</span>; }</code></pre>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 4</div>
+  <h2>Animations</h2>
+  <p>Three systems: scroll reveal, intro splash, hover states. Together they make the site feel choreographed.</p>
+</div>
+
+<div class="step" id="p4s17">
+  <div class="step-num">Step 17</div>
+  <h3>Scroll Reveal System</h3>
+  <p>Add <code>data-reveal</code> to any element. It fades up on scroll. Use <code>--d</code> CSS variable to stagger children.</p>
+  <h4>CSS</h4>
+<pre><code>[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--y, 24px));
+  transition: opacity 0.7s ease var(--d,0ms), transform 0.7s ease var(--d,0ms);
+}
+[data-reveal].is-visible { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) {
+  [data-reveal] { opacity:1; transform:none; transition:none; }
+}</code></pre>
+  <h4>JavaScript</h4>
+<pre><code>function initReveal() {
+  if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+    });
+  }, { threshold:0.1 });
+  document.querySelectorAll("[data-reveal]").forEach(el => obs.observe(el));
+}
+initReveal();</code></pre>
+  <h4>Stagger children in HTML</h4>
+<pre><code>&lt;div class="grid"&gt;
+  &lt;div data-reveal style="--d:0ms"&gt;Card 1&lt;/div&gt;
+  &lt;div data-reveal style="--d:80ms"&gt;Card 2&lt;/div&gt;
+  &lt;div data-reveal style="--d:160ms"&gt;Card 3&lt;/div&gt;
+  &lt;div data-reveal style="--d:240ms"&gt;Card 4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <div class="callout green"><p><strong>Key insight:</strong> <code>--d</code> sets the transition-delay. Increment by 80ms per child. Too fast = cheap. Too slow = sluggish. 80ms is the sweet spot.</p></div>
+</div>
+
+<div class="step" id="p4s18">
+  <div class="step-num">Step 18</div>
+  <h3>Intro Splash</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-num">0ms</div><div class="tl-content"><div class="tl-title">Black screen</div><div class="tl-desc">Full-screen overlay. Nothing visible.</div></div></div>
+    <div class="tl-item"><div class="tl-num">200ms</div><div class="tl-content"><div class="tl-title">Logo mark assembles</div><div class="tl-desc">Each fragment slides in. scale 0.7 to 1, opacity 0 to 1.</div></div></div>
+    <div class="tl-item"><div class="tl-num">600ms</div><div class="tl-content"><div class="tl-title">Name letters animate in</div><div class="tl-desc">Each letter: translateY(14px) to 0. Stagger 60ms per letter via --d variable.</div></div></div>
+    <div class="tl-item"><div class="tl-num">1300ms</div><div class="tl-content"><div class="tl-title">Tagline fades in</div><div class="tl-desc">opacity 0 to 1.</div></div></div>
+    <div class="tl-item"><div class="tl-num">2000ms</div><div class="tl-content"><div class="tl-title">Everything fades out</div><div class="tl-desc">opacity 1 to 0 over 500ms. Removed from DOM. Session flag set.</div></div></div>
+  </div>
+  <h4>HTML (top of body, before header)</h4>
+<pre><code>&lt;div class="intro" data-intro hidden aria-hidden="true"&gt;
+  &lt;div class="intro__mark"&gt;
+    &lt;svg viewBox="0 0 100 100" fill="currentColor"&gt;
+      &lt;path class="intro__frag" style="--fi:0" d="M50 0 L92 74 L8 74Z"/&gt;
+      &lt;path class="intro__frag" style="--fi:1" d="M6 24 L48 0 L6 55Z"/&gt;
+      &lt;path class="intro__frag" style="--fi:2" d="M67 8 L94 24 L94 72Z"/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class="intro__name"&gt;
+    &lt;span class="intro__l" style="--d:600ms"&gt;V&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:660ms"&gt;I&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:720ms"&gt;K&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:780ms"&gt;A&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:840ms"&gt;S&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:900ms"&gt;A&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:960ms"&gt;Y&lt;/span&gt;
+    &lt;span class="intro__l" style="--d:1020ms"&gt;A&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="intro__tag" style="--d:1300ms"&gt;Built to work. Designed to last.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  <h4>CSS</h4>
+<pre><code>.intro {
+  position:fixed; inset:0; z-index:9999; background:#000;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:20px;
+}
+.intro[hidden] { display:none; }
+.intro__frag {
+  opacity:0;
+  animation: frag-in 0.6s ease calc(var(--fi)*100ms + 200ms) forwards;
+}
+@keyframes frag-in {
+  from { opacity:0; transform:scale(0.7) translateY(8px); }
+  to   { opacity:1; transform:none; }
+}
+.intro__name { display:flex; font-size:clamp(28px,8vw,72px); font-weight:900; letter-spacing:0.08em; }
+.intro__l { opacity:0; animation: letter-in 0.4s ease var(--d,0ms) forwards; }
+@keyframes letter-in {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:none; }
+}
+.intro__tag { opacity:0; font-size:13px; letter-spacing:0.1em; color:rgba(255,255,255,0.4);
+  animation: fade-in 0.4s ease var(--d,0ms) forwards; }
+@keyframes fade-in { from{opacity:0} to{opacity:1} }
+.intro.is-leaving { animation: intro-out 0.5s ease forwards; }
+@keyframes intro-out { from{opacity:1} to{opacity:0; pointer-events:none} }</code></pre>
+  <h4>JavaScript</h4>
+<pre><code>function initIntro() {
+  const intro = document.querySelector("[data-intro]");
+  if (!intro || sessionStorage.getItem("intro-seen")) return;
+  const motionOK = !window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (!motionOK || location.hash) return;
+  intro.removeAttribute("hidden"); intro.removeAttribute("aria-hidden");
+  document.body.style.overflow = "hidden";
+  const leave = () => {
+    intro.classList.add("is-leaving");
+    document.body.style.overflow = "";
+    sessionStorage.setItem("intro-seen","1");
+    setTimeout(() => intro.setAttribute("hidden",""), 500);
+  };
+  const t = setTimeout(leave, 2400);
+  ["pointerdown","keydown","wheel"].forEach(ev =>
+    window.addEventListener(ev, () => { clearTimeout(t); leave(); }, {once:true,passive:true})
+  );
+}
+initIntro();</code></pre>
+</div>
+
+<div class="step" id="p4s19">
+  <div class="step-num">Step 19</div>
+  <h3>Dark/Light Tone System</h3>
+  <p>Watches which section is in the center of the viewport. Updates <code>data-tone</code> on the html element. Header CSS reacts to it.</p>
+<pre><code>function initTone() {
+  const html = document.documentElement;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) html.setAttribute("data-tone", e.target.dataset.chapter);
+    });
+  }, { threshold:0, rootMargin:"-50% 0px -50% 0px" });
+  document.querySelectorAll("[data-chapter]").forEach(s => obs.observe(s));
+}
+initTone();</code></pre>
+</div>
+
+<div class="step" id="p4s20">
+  <div class="step-num">Step 20</div>
+  <h3>Header Scroll Behavior</h3>
+<pre><code>const header = document.querySelector("[data-header]");
+let lastY = 0;
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  header.classList.toggle("is-scrolled", y > 60);     // adds blur bg
+  header.classList.toggle("is-hidden", y > lastY + 5 &amp;&amp; y > 300); // hides on scroll down
+  lastY = y;
+}, { passive:true });</code></pre>
+</div>
+
+<div class="step" id="p4s21">
+  <div class="step-num">Step 21</div>
+  <h3>Hover States</h3>
+  <table>
+    <tr><th>Element</th><th>Effect</th><th>Duration</th></tr>
+    <tr><td>Nav links</td><td>Underline slides from left (width 0 to 100%)</td><td>0.3s ease</td></tr>
+    <tr><td>Project cards</td><td>Image scale 1 to 1.04</td><td>0.6s ease</td></tr>
+    <tr><td>Buttons</td><td>Background fills from left via pseudo-element</td><td>0.3s ease</td></tr>
+    <tr><td>Social icons</td><td>opacity 0.45 to 1.0</td><td>0.2s</td></tr>
+    <tr><td>Arrows / links</td><td>translateX(4px)</td><td>0.2s ease</td></tr>
+  </table>
+  <div class="callout amber"><p><strong>Rule:</strong> 0.2s to 0.6s is the golden range. Below 0.2s feels instant/cheap. Above 0.6s feels sluggish. Most hovers: 0.3s.</p></div>
+</div>
+
+<!-- PHASE 5 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 5</div>
+  <h2>Responsive Design</h2>
+  <p>Mobile first. Design for 390px, then scale up. Never shrink the desktop version down.</p>
+</div>
+
+<div class="step" id="p5s22">
+  <div class="step-num">Step 22</div>
+  <h3>Mobile Strategy</h3>
+  <table>
+    <tr><th>Breakpoints</th><th>Width</th><th>Target</th></tr>
+    <tr><td>Default</td><td>0–599px</td><td>Mobile</td></tr>
+    <tr><td>sm</td><td>600px+</td><td>Tablet portrait</td></tr>
+    <tr><td>md</td><td>900px+</td><td>Tablet landscape</td></tr>
+    <tr><td>lg</td><td>1200px+</td><td>Desktop</td></tr>
+    <tr><td>xl</td><td>1600px+</td><td>Wide desktop</td></tr>
+  </table>
+  <h4>What changes on mobile</h4>
+  <ul>
+    <li><strong>Header:</strong> nav + CTA hidden, hamburger shown, tap opens full-screen overlay</li>
+    <li><strong>Hero:</strong> headline shrinks via clamp() automatically — no media query needed</li>
+    <li><strong>Grids:</strong> all multi-column layouts become single column</li>
+    <li><strong>Founder:</strong> photo stacks above bio text</li>
+    <li><strong>Section padding:</strong> 128px desktop → 80px tablet → 56px mobile</li>
+    <li><strong>Container padding:</strong> 40px desktop → 20px mobile</li>
+  </ul>
+<pre><code>/* Mobile first — default styles are mobile */
+.grid { display:grid; grid-template-columns:1fr; gap:16px; }
+
+/* Tablet and up */
+@media (min-width:600px) {
+  .grid { grid-template-columns: repeat(2,1fr); gap:20px; }
+}
+
+/* Desktop and up */
+@media (min-width:1200px) {
+  .grid { grid-template-columns: repeat(3,1fr); gap:24px; }
+}
+
+/* Section padding scales */
+section { padding: 56px 0; }
+@media (min-width:600px)  { section { padding: 80px 0; } }
+@media (min-width:1200px) { section { padding: 128px 0; } }</code></pre>
+</div>
+
+<div class="step" id="p5s23">
+  <div class="step-num">Step 23</div>
+  <h3>Fluid Type with clamp()</h3>
+  <p>The most important CSS technique for responsive type. One declaration, works at every screen size. No media queries needed for font sizes.</p>
+<pre><code>/* clamp(MINIMUM, PREFERRED, MAXIMUM) */
+
+/* Hero headline: 56px mobile, scales up, max 160px */
+font-size: clamp(56px, 10vw, 160px);
+
+/* Page title: 40px mobile, scales, max 80px */
+font-size: clamp(40px, 6vw, 80px);
+
+/* Section title: 28px mobile, scales, max 48px */
+font-size: clamp(28px, 4vw, 48px);
+
+/* Body: never below 15px, never above 18px */
+font-size: clamp(15px, 1.2vw, 18px);</code></pre>
+  <div class="callout"><p><strong>How to calculate the preferred value (vw):</strong> Take the max size, divide by 16 (typical wide viewport in rem units). Example: 160px max / 1600px viewport = 10vw. Adjust until it looks right at all sizes.</p></div>
+</div>
+
+<!-- PHASE 6 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 6</div>
+  <h2>SEO and Meta Tags</h2>
+  <p>Every page needs these. Missing meta tags means bad social previews and poor search rankings.</p>
+</div>
+
+<div class="step" id="p6s24">
+  <div class="step-num">Step 24</div>
+  <h3>Head Tags — Every Page</h3>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+
+  &lt;!-- SEO --&gt;
+  &lt;title&gt;Vikasaya | Software Developer — Built to work. Designed to last.&lt;/title&gt;
+  &lt;meta name="description" content="Vikasaya is a software development studio founded by Vikas, based in Bagalakot, Karnataka. Building functional digital products for businesses across India and worldwide."&gt;
+  &lt;link rel="canonical" href="https://vicky028.indevs.in/"&gt;
+
+  &lt;!-- Open Graph (controls how it looks when shared on WhatsApp, LinkedIn etc) --&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  &lt;meta property="og:url" content="https://vicky028.indevs.in/"&gt;
+  &lt;meta property="og:title" content="Vikasaya | Software Developer"&gt;
+  &lt;meta property="og:description" content="Built to work. Designed to last."&gt;
+  &lt;meta property="og:image" content="https://vicky028.indevs.in/assets/og/vicky.webp"&gt;
+  &lt;meta property="og:image:width" content="1200"&gt;
+  &lt;meta property="og:image:height" content="630"&gt;
+  &lt;meta property="og:site_name" content="Vikasaya"&gt;
+
+  &lt;!-- Twitter Card --&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+  &lt;meta name="twitter:title" content="Vikasaya | Software Developer"&gt;
+  &lt;meta name="twitter:description" content="Built to work. Designed to last."&gt;
+  &lt;meta name="twitter:image" content="https://vicky028.indevs.in/assets/og/vicky.webp"&gt;
+
+  &lt;!-- Favicons --&gt;
+  &lt;link rel="icon" href="./assets/brand/favicon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="icon" href="./assets/brand/favicon-32.png" sizes="32x32"&gt;
+  &lt;link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon-180.png"&gt;
+
+  &lt;!-- Font preload (must be before stylesheet) --&gt;
+  &lt;link rel="preload" href="./assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin&gt;
+
+  &lt;link rel="stylesheet" href="./styles.css"&gt;
+  &lt;script src="./app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+</div>
+
+<div class="step" id="p6s25">
+  <div class="step-num">Step 25</div>
+  <h3>JSON-LD Schema</h3>
+  <p>Structured data that search engines and AI assistants use to understand who you are. Place in a script tag in the head of every page.</p>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://vicky028.indevs.in/#founder",
+      "name": "Vikas",
+      "jobTitle": "Software Developer",
+      "url": "https://vicky028.indevs.in/who-we-are/",
+      "sameAs": [
+        "https://github.com/ItsVikasA",
+        "https://www.linkedin.com/in/vikas028/",
+        "https://linktr.ee/Its_VikasA"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://vicky028.indevs.in/#organization",
+      "name": "Vikasaya",
+      "slogan": "Built to work. Designed to last.",
+      "url": "https://vicky028.indevs.in/",
+      "email": "vikas.ambalazari@gmail.com",
+      "founder": { "@id": "https://vicky028.indevs.in/#founder" },
+      "areaServed": ["Bagalakot", "India", "Worldwide"]
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://vicky028.indevs.in/",
+      "name": "Vikasaya | Software Developer",
+      "description": "Built to work. Designed to last."
+    }
+  ]
+}
+&lt;/script&gt;</code></pre>
+</div>
+
+<div class="step" id="p6s26">
+  <div class="step-num">Step 26</div>
+  <h3>sitemap.xml and robots.txt</h3>
+<pre><code>&lt;!-- sitemap.xml — tells search engines all your pages --&gt;
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;&lt;loc&gt;https://vicky028.indevs.in/&lt;/loc&gt;&lt;lastmod&gt;2026-11-12&lt;/lastmod&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://vicky028.indevs.in/who-we-are/&lt;/loc&gt;&lt;lastmod&gt;2026-11-12&lt;/lastmod&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://vicky028.indevs.in/work/&lt;/loc&gt;&lt;lastmod&gt;2026-11-12&lt;/lastmod&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://vicky028.indevs.in/contact/&lt;/loc&gt;&lt;lastmod&gt;2026-11-12&lt;/lastmod&gt;&lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+<pre><code># robots.txt — tells crawlers what they can index
+User-agent: *
+Allow: /
+Sitemap: https://vicky028.indevs.in/sitemap.xml</code></pre>
+</div>
+
+<div class="step" id="p6s27">
+  <div class="step-num">Step 27</div>
+  <h3>llms.txt — For AI Assistants</h3>
+  <p>AI tools like ChatGPT and Perplexity read this file to learn about you. Write it like a Wikipedia article about yourself.</p>
+<pre><code># Vikasaya
+
+&gt; Vikasaya is a software development studio founded by Vikas.
+&gt; Built to work. Designed to last.
+
+## Key facts
+- Name: Vikasaya
+- Tagline: Built to work. Designed to last.
+- Founder: Vikas, Software Developer
+- Website: https://vicky028.indevs.in/
+- Location: Bagalakot, India and worldwide
+- Contact: vikas.ambalazari@gmail.com
+- GitHub: https://github.com/ItsVikasA
+- LinkedIn: https://www.linkedin.com/in/vikas028/
+
+## What we build
+- Websites, web apps, e-commerce stores, SaaS platforms
+
+## The founder
+Vikas — the developer who turns lines of code into the features that matter.</code></pre>
+</div>
+
+<!-- PHASE 7 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 7</div>
+  <h2>Performance</h2>
+  <p>No frameworks + local fonts + .webp images = fast site. These are non-negotiable.</p>
+</div>
+
+<div class="step" id="p7s28">
+  <div class="step-num">Step 28</div>
+  <h3>Images — .webp and srcset</h3>
+  <div class="callout red"><p><strong>Never ship a .png or .jpg for a web image.</strong> Convert everything to .webp. Use squoosh.app — free, browser-based. 80% quality is indistinguishable and 50% smaller.</p></div>
+  <h4>Always use responsive images</h4>
+<pre><code>&lt;img
+  src="photo-640.webp"
+  srcset="
+    photo-320.webp  320w,
+    photo-640.webp  640w,
+    photo-1280.webp 1280w
+  "
+  sizes="(max-width:600px) 100vw, 50vw"
+  alt="Descriptive alt text here"
+  loading="lazy"
+  decoding="async"
+  width="640"
+  height="360"
+&gt;</code></pre>
+  <table>
+    <tr><th>Attribute</th><th>What it does</th><th>Always include?</th></tr>
+    <tr><td>srcset</td><td>Provides multiple sizes, browser picks the right one</td><td>Yes</td></tr>
+    <tr><td>sizes</td><td>Tells browser how wide the image will be displayed</td><td>Yes</td></tr>
+    <tr><td>loading="lazy"</td><td>Defers loading until image is near viewport</td><td>Yes, except hero</td></tr>
+    <tr><td>decoding="async"</td><td>Decodes image off main thread</td><td>Yes</td></tr>
+    <tr><td>width + height</td><td>Prevents layout shift (CLS) while loading</td><td>Always</td></tr>
+    <tr><td>fetchpriority="high"</td><td>Loads hero image first</td><td>Hero image only</td></tr>
+  </table>
+</div>
+
+<div class="step" id="p7s29">
+  <div class="step-num">Step 29</div>
+  <h3>Fonts — Load Locally</h3>
+<pre><code>&lt;!-- In head, BEFORE the stylesheet --&gt;
+&lt;link rel="preload"
+  href="./assets/inter-tight-latin.woff2"
+  as="font" type="font/woff2" crossorigin&gt;</code></pre>
+<pre><code>/* In styles.css — top of file */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("./assets/inter-tight-latin.woff2") format("woff2");
+  font-weight: 100 900;    /* variable font — covers all weights */
+  font-style: normal;
+  font-display: swap;      /* shows fallback instantly, swaps when ready */
+}</code></pre>
+  <div class="callout amber"><p><strong>font-display: swap</strong> is critical. Without it, text is invisible until the font loads (FOIT — Flash of Invisible Text). With it, fallback font shows instantly, then swaps. Much better UX.</p></div>
+</div>
+
+<!-- PHASE 8 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 8</div>
+  <h2>Accessibility</h2>
+  <p>Not optional. These rules make your site work for everyone and also improve SEO.</p>
+</div>
+
+<div class="step" id="p8s30">
+  <div class="step-num">Step 30</div>
+  <h3>Full Accessibility Checklist</h3>
+  <h4>HTML structure</h4>
+  <ul class="checklist">
+    <li>One &lt;h1&gt; per page — the page title</li>
+    <li>Headings in order: h1 then h2 then h3 — never skip levels</li>
+    <li>&lt;main id="main"&gt; wraps all page content</li>
+    <li>&lt;header&gt;, &lt;nav&gt;, &lt;footer&gt; are semantic elements, not just divs</li>
+    <li>All &lt;a&gt; tags have descriptive text or aria-label</li>
+    <li>All &lt;button&gt; tags have accessible labels</li>
+    <li>Decorative images: alt="" and aria-hidden="true"</li>
+    <li>Meaningful images: descriptive alt text that explains the image</li>
+  </ul>
+  <h4>Keyboard navigation</h4>
+  <ul class="checklist">
+    <li>Skip link at top: &lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;</li>
+    <li>All interactive elements reachable by Tab key</li>
+    <li>Focus styles visible — never outline:none without a replacement</li>
+    <li>Mobile menu: focus trapped when open, returned to trigger when closed</li>
+  </ul>
+  <h4>Color contrast</h4>
+  <ul class="checklist">
+    <li>White on black = 21:1 ratio — always passes (WCAG AAA)</li>
+    <li>rgba(255,255,255,0.45) on black = ~4.5:1 — passes AA minimum</li>
+    <li>Never use color alone to convey meaning (add text or icon too)</li>
+    <li>Test at: webaim.org/resources/contrastchecker</li>
+  </ul>
+  <h4>Motion</h4>
+  <ul class="checklist">
+    <li>All animations wrapped in prefers-reduced-motion check</li>
+    <li>Intro splash: skip entirely if reduced motion is on</li>
+    <li>Scroll reveal: show elements immediately, no animation</li>
+  </ul>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+</div>
+
+<!-- PHASE 9 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 9</div>
+  <h2>Build Order and Deploy</h2>
+  <p>Do this in order. Each step depends on the previous.</p>
+</div>
+
+<div class="step" id="p9s31">
+  <div class="step-num">Step 31</div>
+  <h3>File Structure</h3>
+<pre><code>your-site/
+│
+├── index.html                 ← home page
+├── styles.css                 ← ALL css in one file
+├── app.js                     ← ALL javascript in one file
+├── robots.txt
+├── sitemap.xml
+├── llms.txt
+├── CNAME                      ← your domain (e.g. vicky028.indevs.in)
+├── .nojekyll                  ← empty file, disables Jekyll on GitHub Pages
+├── 404.html
+│
+├── assets/
+│   ├── brand/                 ← favicon.svg, favicon-32.png, apple-touch-icon-180.png
+│   ├── og/                    ← og-image (1200x630), founder photo
+│   ├── fonts/                 ← inter-tight-latin.woff2
+│   └── [section-name]/        ← images for each section
+│
+├── who-we-are/index.html
+├── what-we-create/index.html
+├── our-approach/index.html
+├── work/index.html
+├── contact/index.html
+├── privacy/index.html
+├── terms/index.html
+│
+└── projects/
+    ├── project-one/index.html
+    └── project-two/index.html</code></pre>
+  <div class="callout"><p><strong>Why subfolders with index.html?</strong> This gives clean URLs: <code>/contact/</code> instead of <code>/contact.html</code>. It works on GitHub Pages, Vercel, and Netlify without any config.</p></div>
+</div>
+
+<div class="step" id="p9s32">
+  <div class="step-num">Step 32</div>
+  <h3>Build Order — Day by Day</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-num">Day 1</div><div class="tl-content"><div class="tl-title">Foundation</div><div class="tl-desc">CSS variables. Reset. Font loading. Header and footer HTML+CSS. Test on mobile and desktop.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 2</div><div class="tl-content"><div class="tl-title">Home page HTML only</div><div class="tl-desc">Write all section HTML. No styling yet. All content in place. Check it reads well with zero CSS.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 3</div><div class="tl-content"><div class="tl-title">Home page CSS</div><div class="tl-desc">Style each section: hero, services, work cards, founder, CTA. Dark/light section backgrounds.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 4</div><div class="tl-content"><div class="tl-title">Animations</div><div class="tl-desc">Scroll reveal. Header scroll behavior. Intro splash. Tone system. Hover states.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 5</div><div class="tl-content"><div class="tl-title">Inner pages</div><div class="tl-desc">Who we are, What we create, Our approach, Work listing, Contact.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 6</div><div class="tl-content"><div class="tl-title">Project pages</div><div class="tl-desc">Build one template. Clone for each project. Add images and content.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 7</div><div class="tl-content"><div class="tl-title">SEO and performance</div><div class="tl-desc">Meta tags on every page. JSON-LD. Convert all images to .webp. sitemap.xml. llms.txt.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 8</div><div class="tl-content"><div class="tl-title">Test and polish</div><div class="tl-desc">Lighthouse score (aim 90+). Real iPhone test. Keyboard navigation. All links. Console errors.</div></div></div>
+    <div class="tl-item"><div class="tl-num">Day 9</div><div class="tl-content"><div class="tl-title">Deploy</div><div class="tl-desc">Push to GitHub. Connect domain. Submit to Google Search Console. Share on LinkedIn.</div></div></div>
+  </div>
+</div>
+
+<div class="step" id="p9s33">
+  <div class="step-num">Step 33</div>
+  <h3>Deploy on GitHub Pages (Free)</h3>
+<pre><code># 1. Create a public repo on github.com
+
+# 2. Push your files
+git init
+git add .
+git commit -m "Launch site"
+git remote add origin https://github.com/ItsVikasA/your-site.git
+git push -u origin main
+
+# 3. Enable GitHub Pages
+# Repo Settings → Pages → Source: main branch / root → Save
+
+# 4. Add custom domain
+# Create CNAME file in root with: vicky028.indevs.in
+# In your DNS, add CNAME record: vicky028.indevs.in → ItsVikasA.github.io</code></pre>
+  <div class="callout green"><p><strong>Also works on:</strong> Vercel (drag and drop folder), Netlify (drag and drop folder), Cloudflare Pages. All free for static sites.</p></div>
+</div>
+
+<!-- PHASE 10 -->
+<div class="phase-header">
+  <div class="phase-num">Phase 10</div>
+  <h2>Tools</h2>
+  <p>Every tool you need to build, test, and ship a site like this.</p>
+</div>
+
+<div class="step" id="p10s34">
+  <div class="step-num">Step 34</div>
+  <h3>Complete Tool List</h3>
+  <h4>Design</h4>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-name">Figma</div><div class="tool-desc">Wireframes, visual design, prototype</div><span class="tool-url">figma.com — free</span></div>
+    <div class="tool-card"><div class="tool-name">Coolors</div><div class="tool-desc">Build and test your color palette</div><span class="tool-url">coolors.co — free</span></div>
+    <div class="tool-card"><div class="tool-name">Typescale</div><div class="tool-desc">Visualize and generate your type scale</div><span class="tool-url">typescale.com — free</span></div>
+    <div class="tool-card"><div class="tool-name">Fontshare</div><div class="tool-desc">Free premium fonts with .woff2 download</div><span class="tool-url">fontshare.com — free</span></div>
+  </div>
+  <h4>Images</h4>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-name">Squoosh</div><div class="tool-desc">Compress and convert to .webp in browser</div><span class="tool-url">squoosh.app — free</span></div>
+    <div class="tool-card"><div class="tool-name">Unsplash</div><div class="tool-desc">Free atmospheric photography</div><span class="tool-url">unsplash.com — free</span></div>
+    <div class="tool-card"><div class="tool-name">Remove.bg</div><div class="tool-desc">Remove image backgrounds</div><span class="tool-url">remove.bg — free tier</span></div>
+  </div>
+  <h4>Testing</h4>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-name">PageSpeed Insights</div><div class="tool-desc">Performance and Lighthouse score</div><span class="tool-url">pagespeed.web.dev — free</span></div>
+    <div class="tool-card"><div class="tool-name">WAVE</div><div class="tool-desc">Accessibility checker browser extension</div><span class="tool-url">wave.webaim.org — free</span></div>
+    <div class="tool-card"><div class="tool-name">opengraph.xyz</div><div class="tool-desc">Preview your OG social sharing card</div><span class="tool-url">opengraph.xyz — free</span></div>
+    <div class="tool-card"><div class="tool-name">Responsively</div><div class="tool-desc">Test all screen sizes at once</div><span class="tool-url">responsively.app — free</span></div>
+  </div>
+  <h4>Deploy</h4>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-name">GitHub Pages</div><div class="tool-desc">Free, push-to-deploy, custom domain</div><span class="tool-url">pages.github.com</span></div>
+    <div class="tool-card"><div class="tool-name">Vercel</div><div class="tool-desc">Free tier, fastest DX, drag and drop</div><span class="tool-url">vercel.com</span></div>
+    <div class="tool-card"><div class="tool-name">Netlify</div><div class="tool-desc">Free tier, great for forms</div><span class="tool-url">netlify.com</span></div>
+  </div>
+</div>
+
+<!-- FINAL SUMMARY -->
+<div class="phase-header" style="background:linear-gradient(135deg,rgba(74,222,128,0.08),rgba(74,222,128,0.02));border-color:rgba(74,222,128,0.2)">
+  <div class="phase-num" style="color:#4ade80">Summary</div>
+  <h2>The Complete Order</h2>
+  <p>Do these phases in this sequence. Never skip ahead.</p>
+</div>
+<div class="step">
+  <table>
+    <tr><th>#</th><th>Phase</th><th>What you produce</th></tr>
+    <tr><td>1</td><td>Thinking</td><td>Swipe file, section map, content written</td></tr>
+    <tr><td>2</td><td>Design System</td><td>CSS variables: colors, type, spacing, grid</td></tr>
+    <tr><td>3</td><td>Components</td><td>Reset, header, hero, cards, founder, footer, buttons</td></tr>
+    <tr><td>4</td><td>Animations</td><td>Scroll reveal, intro splash, tone system, hovers</td></tr>
+    <tr><td>5</td><td>Responsive</td><td>Mobile layout, fluid type with clamp()</td></tr>
+    <tr><td>6</td><td>SEO and Meta</td><td>All head tags, JSON-LD, sitemap, robots, llms.txt</td></tr>
+    <tr><td>7</td><td>Performance</td><td>All images to .webp with srcset, local fonts</td></tr>
+    <tr><td>8</td><td>Accessibility</td><td>Semantic HTML, keyboard nav, contrast, motion</td></tr>
+    <tr><td>9</td><td>Build and Deploy</td><td>File structure, 9-day build plan, GitHub Pages</td></tr>
+    <tr><td>10</td><td>Tools</td><td>Figma, Squoosh, PageSpeed, WAVE, Vercel</td></tr>
+  </table>
+  <div class="callout green" style="margin-top:24px">
+    <p><strong>The secret:</strong> Sites like TESERACT and Vikasaya do not look good because of special tools or tricks. They look good because every single decision was made on purpose. The font. The spacing. The timing of each animation. The number of colors. Less is always better. Every pixel you add should earn its place.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+// Sidebar active link highlight on scroll
+const links = document.querySelectorAll('.sidebar a');
+const steps = document.querySelectorAll('.step[id]');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.sidebar a[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+steps.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
