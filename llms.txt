@@ -1,0 +1,50 @@
+﻿# Vikasaya
+
+> Vikasaya is a software development studio founded by Vikas — a developer who turns lines of code into the features that matter. Built to work. Designed to last.
+
+## Key facts
+
+- Name: Vikasaya
+- Tagline: Built to work. Designed to last.
+- Founder: Vikas — Software Developer
+- Website: https://vicky028.indevs.in/
+- Where we work: Remotely, with businesses, founders and teams from Bagalakot, India and worldwide.
+- Contact: vikas.ambalazari@gmail.com
+- Profiles: GitHub https://github.com/ItsVikasA, LinkedIn https://www.linkedin.com/in/vikas028/, Linktree https://linktr.ee/Its_VikasA
+
+## What we create
+
+- Website Design: Make a great first impression. We design websites that look beautiful, feel intuitive and communicate your business clearly. (UX Strategy, User Journeys, Wireframes, UI Design, Responsive Design, Prototyping, Design Systems, Interaction Design)
+- Website Development: From design to reality. We turn the design into a real, responsive and functional website. (Business Websites, Corporate Websites, Landing Pages, CMS Websites, Interactive Websites, Web Applications)
+- E-commerce: Make buying feel simple. From discovering a product to completing a purchase, we design every step of the experience. (Product Pages, Shopping Experiences, Cart & Checkout, Payment Integration, Order Management, CMS, Mobile Experiences)
+- Interactive & 3D: Don't just show people. Let them experience it. We create digital experiences using motion, interaction and 3D. (Scroll animations, Interactive storytelling, Product interactions, Micro-interactions, Cinematic experiences, 3D environments)
+- Brand Kits & Identity: Your brand should feel consistent everywhere. We design your logo and build the brand kit around it: every logo file, your colours, your typefaces and the guidelines that keep them consistent. (Logo Design, Brand Kits, Brand Guidelines, Colour Systems, Typography, Logo Animation, Digital Identity)
+- Apps & SaaS: Apps people actually want to use. We design and build web and mobile apps, from the first user flow to the working product: SaaS platforms, dashboards and the tools behind them. (Mobile Apps, Web Apps, SaaS Platforms, Dashboards, User Flows, Prototypes, Design Systems)
+- AI & Automation: Make your business work smarter. (AI Experiences, Workflow Automation, AI Interfaces, Internal Tools, Intelligent Dashboards, API Integrations)
+- Digital Strategy: Before we build, we think. (Digital Positioning, Website Strategy, User Research, Competitor Analysis, Content Structure, Conversion Strategy)
+
+## How we work
+
+1. Understand — First, we listen. Before we build anything, we learn about your project.
+2. Define — Then, we find the direction. We turn everything we've learned into a clear plan.
+3. Explore — Now we start thinking differently. We explore ideas, layouts, references and technical directions.
+4. Design — The idea starts to take shape. Everything starts coming together.
+5. Refine — Details make the difference. We review every important detail.
+6. Build — Design meets technology. Once the direction is approved, we bring the product to life.
+7. Test — Before people use it, we test it.
+8. Launch — Ready for the world. Once everything is tested and approved, we launch.
+9. Evolve — Launch is not the end. Products change. Your software should be able to change with them.
+
+## The founder
+
+Vikas — Software Developer.
+The developer who turns lines of code into the features that matter. Based in Bagalakot, Karnataka, working with businesses and founders across India and worldwide.
+
+## Pages
+
+- [Home](https://vicky028.indevs.in/): Vikasaya designs and builds functional, well-crafted digital products for businesses across India and worldwide.
+- [Who we are](https://vicky028.indevs.in/who-we-are/): Vikasaya is a software development studio founded by Vikas, working with businesses and founders that want things built right.
+- [What we create](https://vicky028.indevs.in/what-we-create/): Website design & UI/UX, development, landing pages, e-commerce, interactive & 3D, brand identity, product & SaaS, AI & automation and digital strategy.
+- [Our approach](https://vicky028.indevs.in/our-approach/): Our process in nine steps: understand, define, explore, design, refine, build, test, launch and evolve.
+- [The work](https://vicky028.indevs.in/work/): Portfolio of client websites, e-commerce stores and self-initiated concepts.
+- [Contact](https://vicky028.indevs.in/contact/): Have an idea or a project in mind? Tell us what you have in mind — you don't need a perfect brief.
